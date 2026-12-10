@@ -19,16 +19,17 @@ st.set_page_config(
 BLOCS = {
     "informe_1": "Informe oficial - part 1",
     "informe_2": "Informe oficial - part 2",
+    "religio": "Informe de Religió",
     "psi": "PSI / Pla de suport individualitzat",
     "observacions": "Observacions escrites",
 }
 
-ORDRE_PER_DEFECTE = ["informe_1", "informe_2", "psi", "observacions"]
+ORDRE_PER_DEFECTE = ["informe_1", "informe_2", "religio", "psi", "observacions"]
 PARAULES_IGNORADES = {
     "pdf", "informe", "informes", "oficial", "notes", "nota", "creuetes", "creueta",
     "psi", "pis", "pla", "suport", "individualitzat", "observacions", "observacio",
     "part", "pagina", "pag", "trim", "trimestre", "final", "alumne", "alumna",
-    "educacio", "primaria", "classe", "curs", "esfera",
+    "educacio", "primaria", "classe", "curs", "esfera", "religio", "religion",
 }
 
 
@@ -245,7 +246,8 @@ def genera_zip(taula, ordre, titol_base, format_nom_sortida):
 
 
 st.title("📄 InformeFusion")
-st.caption("Unifica informes oficials, PSI i observacions en un únic PDF per alumne.")
+st.caption("App web elaborada per Daniel Jiménez Gil - Escola Pau Casals (Viladecans)")
+st.caption("Unifica informes oficials, Religió, PSI i observacions en un únic PDF per alumne.")
 
 with st.expander("Funcionament i protecció de dades", expanded=True):
     st.write(
@@ -262,7 +264,7 @@ with st.expander("Com s'han de pujar els informes oficials?", expanded=True):
           - una altra carpeta amb totes les **parts 2**.
         - Després puja cada grup d'arxius al seu apartat corresponent.
         - No barregis la part 1 i la part 2 en el mateix carregador, perquè l'aplicació no pot saber amb seguretat quin PDF ha d'anar primer.
-        - El PSI i les observacions són opcionals: només s'afegiran als alumnes que tinguin un PDF corresponent.
+        - L’informe de Religió, el PSI i les observacions són opcionals: només s'afegiran als alumnes que tinguin un PDF corresponent.
         """
     )
 
@@ -335,6 +337,12 @@ with col2:
         accept_multiple_files=True,
         help="Només s'ha d'omplir si l'informe oficial de notes surt dividit en dos PDFs per alumne.",
     )
+    pdf_religio = st.file_uploader(
+        "Informe de Religió, només si n’hi ha",
+        type=["pdf"],
+        accept_multiple_files=True,
+        help="Puja els informes de Religió dels alumnes que en tinguin.",
+    )
     pdf_psi = st.file_uploader(
         "PSI / Pla de suport individualitzat, només si n'hi ha",
         type=["pdf"],
@@ -342,7 +350,7 @@ with col2:
         help="Es detecta pel nom de l'arxiu. Pot faltar algun segon cognom si el nom i un cognom coincideixen.",
     )
     pdf_observacions = st.file_uploader(
-        "Observacions escrites",
+        "Observacions escrites (Només tercer trimestre, notes finals)",
         type=["pdf"],
         accept_multiple_files=True,
     )
@@ -378,6 +386,7 @@ if alumnes and ordre:
     fitxers = {
         "informe_1": prepara_fitxers(pdf_informe_1),
         "informe_2": prepara_fitxers(pdf_informe_2),
+        "religio": prepara_fitxers(pdf_religio),
         "psi": prepara_fitxers(pdf_psi),
         "observacions": prepara_fitxers(pdf_observacions),
     }
