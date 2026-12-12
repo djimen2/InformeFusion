@@ -19,12 +19,13 @@ st.set_page_config(
 BLOCS = {
     "informe_1": "Informe oficial - part 1",
     "informe_2": "Informe oficial - part 2",
+    "informe_3": "Informe oficial - part 3",
     "religio": "Informe de Religió",
     "psi": "PSI / Pla de suport individualitzat",
     "observacions": "Observacions escrites",
 }
 
-ORDRE_PER_DEFECTE = ["informe_1", "informe_2", "religio", "psi", "observacions"]
+ORDRE_PER_DEFECTE = ["informe_1", "informe_2", "informe_3", "religio", "psi", "observacions"]
 PARAULES_IGNORADES = {
     "pdf", "informe", "informes", "oficial", "notes", "nota", "creuetes", "creueta",
     "psi", "pis", "pla", "suport", "individualitzat", "observacions", "observacio",
@@ -259,11 +260,12 @@ with st.expander("Com s'han de pujar els informes oficials?", expanded=True):
     st.markdown(
         """
         - Si l'informe oficial de notes és **un únic PDF per alumne**, puja aquests PDFs només a **Informe oficial - part 1**.
-        - Si l'informe oficial surt dividit en **dos PDFs per alumne**, separa abans els arxius en dues carpetes al teu ordinador:
+        - Si l'informe oficial surt dividit en **dos o tres PDFs per alumne**, separa abans els arxius en dues o tres carpetes al teu ordinador:
           - una carpeta amb totes les **parts 1**;
-          - una altra carpeta amb totes les **parts 2**.
+          - una altra carpeta amb totes les **parts 2**;
+          - si existeix, una tercera carpeta amb totes les **parts 3**.
         - Després puja cada grup d'arxius al seu apartat corresponent.
-        - No barregis la part 1 i la part 2 en el mateix carregador, perquè l'aplicació no pot saber amb seguretat quin PDF ha d'anar primer.
+        - No barregis les diferents parts en el mateix carregador, perquè l'aplicació no pot saber amb seguretat quin PDF ha d'anar primer.
         - L’informe de Religió, el PSI i les observacions són opcionals: només s'afegiran als alumnes que tinguin un PDF corresponent.
         """
     )
@@ -335,7 +337,13 @@ with col2:
         "Informe oficial - part 2, només si existeix",
         type=["pdf"],
         accept_multiple_files=True,
-        help="Només s'ha d'omplir si l'informe oficial de notes surt dividit en dos PDFs per alumne.",
+        help="Només s'ha d'omplir si l'informe oficial de notes surt dividit en dos o tres PDFs per alumne.",
+    )
+    pdf_informe_3 = st.file_uploader(
+        "Informe oficial - part 3, només si existeix",
+        type=["pdf"],
+        accept_multiple_files=True,
+        help="Només s’ha d’omplir si l’informe oficial surt dividit en tres PDFs per alumne.",
     )
     pdf_religio = st.file_uploader(
         "Informe de Religió, només si n’hi ha",
@@ -386,6 +394,7 @@ if alumnes and ordre:
     fitxers = {
         "informe_1": prepara_fitxers(pdf_informe_1),
         "informe_2": prepara_fitxers(pdf_informe_2),
+        "informe_3": prepara_fitxers(pdf_informe_3),
         "religio": prepara_fitxers(pdf_religio),
         "psi": prepara_fitxers(pdf_psi),
         "observacions": prepara_fitxers(pdf_observacions),
