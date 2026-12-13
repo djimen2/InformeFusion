@@ -274,6 +274,18 @@ col1, col2 = st.columns([1, 1])
 
 with col1:
     st.subheader("1. Llistat d'alumnes")
+    st.markdown(
+        """
+        **Com ha de ser el llistat d'alumnes?**
+
+        - **Dues columnes (recomanat):** una de nom i una de cognoms, amb els dos cognoms junts a la mateixa cel·la, si en té dos.
+        - **Una columna:** nom i cognoms complets a la mateixa cel·la, preferiblement en format «Cognoms, Nom».
+        - **Tres columnes (nom, primer cognom i segon cognom):** no és un format compatible directament. Abans de pujar el llistat, uneix els dos cognoms en una sola columna.
+        - No utilitzis un llistat que contingui només els noms, sense cognoms.
+        - Es recomana una primera fila amb les capçaleres. Si no n'hi ha, marca la casella corresponent.
+        - Un cop carregat el llistat, selecciona el format i les columnes correctes.
+        """
+    )
     excel_alumnes = st.file_uploader(
         "Puja un Excel o CSV amb el llistat de la classe",
         type=["xlsx", "xls", "csv"],
