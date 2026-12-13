@@ -337,41 +337,83 @@ with col1:
 
 with col2:
     st.subheader("2. PDFs")
-    pdf_informe_1 = st.file_uploader(
-        "Informe oficial - part 1 / notes / creuetes",
-        type=["pdf"],
-        accept_multiple_files=True,
-        help="Sempre s'ha d'omplir aquest apartat. Si l'informe oficial només té un PDF per alumne, puja'l aquí.",
-    )
-    pdf_informe_2 = st.file_uploader(
-        "Informe oficial - part 2, només si existeix",
-        type=["pdf"],
-        accept_multiple_files=True,
-        help="Només s'ha d'omplir si l'informe oficial de notes surt dividit en dos o tres PDFs per alumne.",
-    )
-    pdf_informe_3 = st.file_uploader(
-        "Informe oficial - part 3, només si existeix",
-        type=["pdf"],
-        accept_multiple_files=True,
-        help="Només s’ha d’omplir si l’informe oficial surt dividit en tres PDFs per alumne.",
-    )
-    pdf_religio = st.file_uploader(
-        "Informe de Religió, només si n’hi ha",
-        type=["pdf"],
-        accept_multiple_files=True,
-        help="Puja els informes de Religió dels alumnes que en tinguin.",
-    )
-    pdf_psi = st.file_uploader(
-        "PSI / Pla de suport individualitzat, només si n'hi ha",
-        type=["pdf"],
-        accept_multiple_files=True,
-        help="Es detecta pel nom de l'arxiu. Pot faltar algun segon cognom si el nom i un cognom coincideixen.",
-    )
-    pdf_observacions = st.file_uploader(
-        "Observacions escrites (Només tercer trimestre, notes finals)",
-        type=["pdf"],
-        accept_multiple_files=True,
-    )
+    zona_pdf, zona_recompte = st.columns([4, 1])
+    with zona_pdf:
+        pdf_informe_1 = st.file_uploader(
+            "Informe oficial - part 1 / notes / creuetes",
+            type=["pdf"],
+            accept_multiple_files=True,
+            help="Sempre s'ha d'omplir aquest apartat. Si l'informe oficial només té un PDF per alumne, puja'l aquí.",
+        )
+    with zona_recompte:
+        if pdf_informe_1:
+            st.markdown(f":green[**{len(pdf_informe_1)} {'document' if len(pdf_informe_1) == 1 else 'documents'}**]")
+        else:
+            st.caption("0 documents")
+    zona_pdf, zona_recompte = st.columns([4, 1])
+    with zona_pdf:
+        pdf_informe_2 = st.file_uploader(
+            "Informe oficial - part 2, només si existeix",
+            type=["pdf"],
+            accept_multiple_files=True,
+            help="Només s'ha d'omplir si l'informe oficial de notes surt dividit en dos o tres PDFs per alumne.",
+        )
+    with zona_recompte:
+        if pdf_informe_2:
+            st.markdown(f":green[**{len(pdf_informe_2)} {'document' if len(pdf_informe_2) == 1 else 'documents'}**]")
+        else:
+            st.caption("0 documents")
+    zona_pdf, zona_recompte = st.columns([4, 1])
+    with zona_pdf:
+        pdf_informe_3 = st.file_uploader(
+            "Informe oficial - part 3, només si existeix",
+            type=["pdf"],
+            accept_multiple_files=True,
+            help="Només s’ha d’omplir si l’informe oficial surt dividit en tres PDFs per alumne.",
+        )
+    with zona_recompte:
+        if pdf_informe_3:
+            st.markdown(f":green[**{len(pdf_informe_3)} {'document' if len(pdf_informe_3) == 1 else 'documents'}**]")
+        else:
+            st.caption("0 documents")
+    zona_pdf, zona_recompte = st.columns([4, 1])
+    with zona_pdf:
+        pdf_religio = st.file_uploader(
+            "Informe de Religió, només si n’hi ha",
+            type=["pdf"],
+            accept_multiple_files=True,
+            help="Puja els informes de Religió dels alumnes que en tinguin.",
+        )
+    with zona_recompte:
+        if pdf_religio:
+            st.markdown(f":green[**{len(pdf_religio)} {'document' if len(pdf_religio) == 1 else 'documents'}**]")
+        else:
+            st.caption("0 documents")
+    zona_pdf, zona_recompte = st.columns([4, 1])
+    with zona_pdf:
+        pdf_psi = st.file_uploader(
+            "PSI / Pla de suport individualitzat, només si n'hi ha",
+            type=["pdf"],
+            accept_multiple_files=True,
+            help="Es detecta pel nom de l'arxiu. Pot faltar algun segon cognom si el nom i un cognom coincideixen.",
+        )
+    with zona_recompte:
+        if pdf_psi:
+            st.markdown(f":green[**{len(pdf_psi)} {'document' if len(pdf_psi) == 1 else 'documents'}**]")
+        else:
+            st.caption("0 documents")
+    zona_pdf, zona_recompte = st.columns([4, 1])
+    with zona_pdf:
+        pdf_observacions = st.file_uploader(
+            "Observacions escrites (Només tercer trimestre, notes finals)",
+            type=["pdf"],
+            accept_multiple_files=True,
+        )
+    with zona_recompte:
+        if pdf_observacions:
+            st.markdown(f":green[**{len(pdf_observacions)} {'document' if len(pdf_observacions) == 1 else 'documents'}**]")
+        else:
+            st.caption("0 documents")
 
 st.subheader("3. Configuració")
 conf1, conf2 = st.columns([1, 1])
