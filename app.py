@@ -185,6 +185,44 @@ def busca_pdf_per_nom(nom_alumne, fitxers):
     return millor, ""
 
 
+def claus_nom_compacte(nom):
+    if "," in nom:
+        cognoms, nom_propi = nom.split(",", 1)
+        return {"".join(tokens_text(nom_propi + " " + cognoms)),
+                "".join(tokens_text(cognoms + " " + nom_propi))}
+    return {"".join(tokens_text(nom))}
+
+
+def assigna_bloc(alumnes, fitxers):
+    # Prioritza noms complets, també quan no hi ha espais.
+    candidats = [[] for _ in alumnes]
+    avisos = ["" for _ in alumnes]
+    for fitxer in fitxers:
+        compacte = "".join(t for t in tokens_text(fitxer["nom_normalitzat"], True)
+                           if not t.isdigit())
+        exactes = [i for i, alumne in enumerate(alumnes)
+                   if compacte and compacte in claus_nom_compacte(alumne)]
+        if not exactes:
+            punts = [puntuacio_coincidencia(alumne, fitxer) for alumne in alumnes]
+            maxim = max(punts, default=0)
+            exactes = [i for i, p in enumerate(punts) if p == maxim and p > 0]
+        if len(exactes) == 1:
+            candidats[exactes[0]].append(fitxer)
+        elif len(exactes) > 1:
+            for i in exactes:
+                avisos[i] += f"Coincidència ambigua: {fitxer['nom_original']}. "
+    resultat = []
+    for i, possibles in enumerate(candidats):
+        if len(possibles) == 1:
+            resultat.append((possibles[0], avisos[i]))
+        elif len(possibles) > 1:
+            resultat.append((None, avisos[i] + "Diversos PDFs candidats: " +
+                             ", ".join(f["nom_original"] for f in possibles)))
+        else:
+            resultat.append((None, avisos[i]))
+    return resultat
+
+
 def afegeix_pdf(writer, pdf_bytes):
     reader = PdfReader(io.BytesIO(pdf_bytes))
     for page in reader.pages:
@@ -436,7 +474,7 @@ with conf2:
     )
 
 st.info(
-    "La coincidència es fa pel nom de l'arxiu. L'aplicació prioritza les coincidències completes, "
+    "La coincidència es fa pel nom de l'arxiu, també si el nom complet no té espais. L'aplicació prioritza les coincidències completes, "
     "però també accepta casos habituals en què apareixen el nom i un cognom encara que falti un segon cognom."
 )
 
@@ -454,12 +492,13 @@ if alumnes and ordre:
 
     registres = []
     files_revisio = []
-    for alumne in alumnes:
+    assignacions = {bloc: assigna_bloc(alumnes, fitxers[bloc]) for bloc in BLOCS}
+    for i, alumne in enumerate(alumnes):
         registre = {"alumne": alumne}
         fila = {"Alumne": alumne}
 
         for bloc, etiqueta in BLOCS.items():
-            pdf, avis = busca_pdf_per_nom(alumne, fitxers[bloc])
+            pdf, avis = assignacions[bloc][i]
             registre[bloc] = pdf
             registre[f"avis_{bloc}"] = avis
             fila[etiqueta] = pdf["nom_original"] if pdf else "—"
